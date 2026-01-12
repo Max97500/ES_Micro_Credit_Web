@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>ES Micro Credit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <!-- Librairies pour PDF et Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login">
+    <h2>ES Micro Credit</h2>
+    <input id="user" placeholder="Identifiant"><br>
+    <input id="pass" type="password" placeholder="Mot de passe"><br>
+    <button onclick="login()">Connexion</button>
+  </div>
+
+  <!-- MENU -->
+  <div id="menu" class="hidden">
+    <h3 id="roleTitle"></h3>
+    <button onclick="show('client')">➕ Nouvelle fiche client</button>
+    <button onclick="show('export')">📄 Export PDF / Excel</button>
+    <button onclick="logout()">🚪 Déconnexion</button>
+  </div>
+
+  <!-- FORMULAIRE CLIENT -->
+  <div id="client" class="hidden">
+    <h3>Fiche Client</h3>
+
+    <input id="nom" placeholder="Nom et prénom"><br>
+    <input id="sexe" placeholder="Sexe"><br>
+    <input id="idnum" placeholder="Numéro d'identification"><br>
+    <input id="tel" placeholder="Téléphone"><br>
+    <input id="adresse" placeholder="Adresse"><br>
+    <input id="representant" placeholder="Nom du représentant"><br>
+    <input id="montant" placeholder="Montant du prêt"><br>
+    <input id="dateoctroi" placeholder="Date d'octroi"><br>
+    <input id="duree" placeholder="Durée du prêt (mois)"><br>
+    <input id="mensualite" placeholder="Montant par mois"><br>
+    <input id="taux" placeholder="Taux d'intérêt (%)"><br>
+
+    <button onclick="saveClient()">Enregistrer</button>
+
+    <h4>📋 Liste des clients</h4>
+    <ul id="clientList"></ul>
+  </div>
+
+  <!-- EXPORT -->
+  <div id="export" class="hidden">
+    <h3>Export</h3>
+    <button onclick="exportPDF()">📄 PDF</button>
+    <button onclick="exportExcel()">📊 Excel</button>
+  </div>
+
+  <!-- Script JS -->
+  <script src="app.js"></script>
+
+  <!-- Service Worker pour PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log("Service Worker enregistré"))
+        .catch(() => console.log("Erreur Service Worker"));
+    }
+  </script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log("Service Worker enregistré !"))
+    .catch(() => console.log("Erreur Service Worker"));
+}
+</script>
+
+</body>
+</html>
